@@ -1,0 +1,26 @@
+hostname SW-DC-RECIFE-03
+!
+interface GigabitEthernet1/0/5
+ description Camera CFTV - Doca 2
+ switchport access vlan 30
+ switchport mode access
+ mab
+!
+interface GigabitEthernet1/0/6
+ description Estacao sem protecao configurada
+ switchport access vlan 20
+ switchport mode access
+!
+interface GigabitEthernet1/0/7
+ description Ponto de visitante - risco
+ switchport access vlan 20
+ switchport mode access
+ switchport port-security
+ switchport port-security maximum 1
+ dot1x pae authenticator
+ ip dhcp snooping trust
+!
+interface GigabitEthernet1/0/24
+ description Uplink para Core
+ switchport mode trunk
+!

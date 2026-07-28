@@ -1,0 +1,29 @@
+hostname SW-DC-NATAL-01
+!
+interface GigabitEthernet1/0/1
+ description Estacao - Setor Recebimento
+ switchport access vlan 20
+ switchport mode access
+ switchport port-security
+ switchport port-security maximum 2
+ dot1x pae authenticator
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/2
+ description Estacao - Setor Expedicao
+ switchport access vlan 20
+ switchport mode access
+ switchport port-security
+ switchport port-security maximum 2
+ mab
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/3
+ description Porta reservada - sem uso
+ shutdown
+!
+interface GigabitEthernet1/0/24
+ description Uplink para Core
+ switchport mode trunk
+ ip dhcp snooping trust
+!
